@@ -1,0 +1,11 @@
+# frontend
+frontend/node_modules/
+
+# backend
+backend/target/
+
+# system files
+.DS_Store
+
+# logs
+*.log
