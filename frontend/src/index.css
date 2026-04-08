@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #276b33;
+  --color-primary-light: #348740;
+  --color-accent: #d97706;
+  --color-bg: #faf7f2;
+  --color-surface: #ffffff;
+  --color-border: #e4d4b0;
+  --color-text: #1a1a1a;
+  --color-muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #b8dcba;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #276b33;
+}
+
+/* Grain texture overlay */
+.grain-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(39, 107, 51, 0.12);
+}
+
+/* Severity badge colors */
+.severity-low {
+  @apply bg-forest-100 text-forest-700 border border-forest-200;
+}
+.severity-medium {
+  @apply bg-amber-100 text-amber-700 border border-amber-200;
+}
+.severity-high {
+  @apply bg-orange-100 text-orange-700 border border-orange-200;
+}
+.severity-critical {
+  @apply bg-red-100 text-red-700 border border-red-200;
+}
+
+/* Trend colors */
+.trend-rising {
+  @apply text-forest-600;
+}
+.trend-falling {
+  @apply text-red-500;
+}
+.trend-stable {
+  @apply text-earth-500;
+}
+
+/* Page transitions */
+.page-enter {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Auth page background */
+.auth-bg {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(52, 135, 64, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(166, 124, 58, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(74, 174, 248, 0.08) 0%, transparent 50%), #faf7f2;
+}
+
+/* Input focus ring */
+.input-field {
+  @apply w-full px-4 py-3 rounded-xl border border-earth-200 bg-white font-body text-sm
+    focus:outline-none focus:ring-2 focus:ring-forest-400 focus:border-transparent
+    transition-all duration-200 placeholder:text-earth-300;
+}
+
+/* Primary button */
+.btn-primary {
+  @apply w-full py-3 px-6 rounded-xl bg-forest-600 text-white font-body font-medium text-sm
+    hover:bg-forest-700 active:bg-forest-800
+    transition-all duration-200 shadow-md hover:shadow-lg
+    disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* Secondary button */
+.btn-secondary {
+  @apply py-2 px-4 rounded-lg border border-earth-300 text-earth-700 font-body font-medium text-sm
+    hover:bg-earth-50 transition-all duration-200;
+}
+
+/* Stat card */
+.stat-card {
+  @apply bg-white rounded-2xl p-6 border border-earth-100 shadow-sm card-hover;
+}
+
+/* Nav active link */
+.nav-link-active {
+  @apply bg-forest-700 text-white;
+}
+.nav-link {
+  @apply text-forest-100 hover:bg-forest-700/60 hover:text-white;
+}
